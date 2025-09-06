@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Antibiotic Safety Guide</title>
+  <meta name="description" content="Quick patient safety guide for antibiotics: common side effects, serious reactions, ER triggers, and OPD follow-up."/>
+  <meta property="og:title" content="Patient Antibiotic Safety Guide" />
+  <meta property="og:description" content="Common side effects • When to call for help • When to go to the ER • OPD follow-up" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --brand:#0b5b2d;    /* deep green */
+      --brand-2:#145b36;  /* darker green */
+      --accent:#ffd04a;   /* warm yellow */
+      --danger:#c02626;   /* red */
+      --ink:#0f172a;      /* slate-900 */
+      --muted:#475569;    /* slate-600 */
+      --bg:#f8fafc;       /* slate-50 */
+      --card:#ffffff;
+      --radius:16px;
+      --shadow:0 10px 25px rgba(2,20,10,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.55;
+    }
+    .container{max-width:860px;margin:0 auto;padding:24px}
+    header.hero{
+      border-radius:24px;
+      background:linear-gradient(135deg,var(--brand),#0c7a3a 60%, #1ea474);
+      color:#fff;
+      padding:28px 24px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    header.hero:after{
+      content:"";
+      position:absolute; inset:-40px -20px auto auto;
+      width:260px; height:260px; border-radius:50%;
+      background:rgba(255,255,255,.12); filter:blur(10px);
+    }
+    .brandline{
+      display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    }
+    .brand-title{font-size:clamp(1.25rem, 2.5vw + .5rem, 2rem); font-weight:800; letter-spacing:.2px}
+    .brand-sub{opacity:.9; font-size:.95rem}
+    nav.quicklinks{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px}
+    nav.quicklinks a{
+      text-decoration:none; color:#063d1f; font-weight:600;
+      background:#ffffff; border:1px solid rgba(255,255,255,.7);
+      padding:8px 12px; border-radius:999px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid #e2e8f0; border-radius:var(--radius);
+      box-shadow:var(--shadow); padding:18px 18px;
+    }
+    section{margin-top:22px}
+    h2{margin:0 0 6px;font-size:1.05rem;color:var(--brand-2)}
+    .meta{display:flex;gap:14px;align-items:center;color:#e6f9ee;font-size:.9rem;margin-top:10px}
+    .pill{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+          padding:4px 10px; border-radius:999px}
+    ul{padding-left:20px;margin:8px 0}
+    li{margin:6px 0}
+    .note{font-size:.92rem;color:var(--muted)}
+    .callout{
+      border-left:6px solid var(--accent);
+      background: #fff9e6;
+      padding:12px 14px; border-radius:12px;
+    }
+    .danger{border-left-color:var(--danger); background:#fff4f4}
+    .btnbar{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      appearance:none; border:none; cursor:pointer; font-weight:700;
+      padding:10px 14px; border-radius:12px;
+      background:var(--brand); color:#fff; box-shadow:var(--shadow);
+    }
+    .btn.secondary{background:#fff; color:var(--brand); border:1px solid #cbd5e1}
+    footer{
+      margin:26px auto 0; color:var(--muted); font-size:.9rem;
+      text-align:center;
+    }
+    .grid{display:grid; gap:16px}
+    @media (min-width: 800px){ .grid.two{ grid-template-columns:1fr 1fr } }
+    .small{font-size:.95rem}
+    .toplink{position:fixed; right:16px; bottom:16px; text-decoration:none; background:#fff; border:1px solid #cbd5e1; padding:10px 12px; border-radius:999px; color:var(--brand); box-shadow:var(--shadow)}
+    /* Print */
+    @media print{
+      nav.quicklinks,.btnbar,.toplink{display:none !important}
+      header.hero{box-shadow:none}
+      .card{box-shadow:none}
+      body{background:#fff}
+    }
+  </style>
+</head>
+<body>
+  <a id="top"></a>
+  <div class="container">
+    <header class="hero" role="banner" aria-label="Header">
+      <div class="brandline">
+        <div>
+          <div class="brand-title">Patient Antibiotic Safety Guide</div>
+          <div class="brand-sub">For personal reference. This page is not a prescription or official medical certificate.</div>
+          <div class="meta">
+            <span class="pill" id="lastUpdated">Last updated: —</span>
+            <span class="pill">Keep this link with your Antibiotic Card</span>
+          </div>
+        </div>
+      </div>
+      <nav class="quicklinks" aria-label="Quick links">
+        <a href="#common">Common Side Effects</a>
+        <a href="#serious">Serious Reactions</a>
+        <a href="#er">Go to the ER</a>
+        <a href="#followup">OPD Follow‑Up</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="common" class="card" aria-labelledby="h-common">
+        <h2 id="h-common">👀 Watch Out For (Common Side Effects)</h2>
+        <ul class="small">
+          <li>Nausea, vomiting, mild diarrhea</li>
+          <li>Mild stomach pain or bloating</li>
+          <li>Headache or dizziness</li>
+          <li>Mild rash or itching</li>
+        </ul>
+        <p class="note">These are usually mild and improve as your body adjusts. If symptoms become severe or persistent, contact your healthcare provider.</p>
+      </section>
+
+      <section id="serious" class="card" aria-labelledby="h-serious">
+        <h2 id="h-serious">🚨 Serious Reactions – Call for Help Immediately</h2>
+        <div class="callout danger small">
+          <ul>
+            <li>Difficulty breathing; swelling of face, lips, or tongue</li>
+            <li>Severe rash, blisters, or peeling skin</li>
+            <li>Persistent high fever or chills</li>
+            <li>Severe watery or bloody diarrhea</li>
+            <li>Yellowing of eyes/skin (jaundice)</li>
+            <li>Unusual bruising or bleeding</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="er" class="card" aria-labelledby="h-er">
+        <h2 id="h-er">🏥 Go to the Emergency Room (ER) if you have</h2>
+        <ul class="small">
+          <li>Sudden breathing difficulty or chest tightness</li>
+          <li>Swelling of face, lips, tongue, or throat</li>
+          <li>Severe allergic rash or skin peeling</li>
+          <li>Severe, persistent diarrhea with dehydration signs</li>
+          <li>Loss of consciousness, confusion, or seizures</li>
+        </ul>
+        <div class="btnbar">
+          <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+          <button class="btn secondary" onclick="shareLink()">Share this link</button>
+        </div>
+      </section>
+
+      <section id="followup" class="card" aria-labelledby="h-follow">
+        <h2 id="h-follow">🗓️ OPD Follow‑Up</h2>
+        <ul class="small">
+          <li>After finishing your antibiotic course, return for a <strong>check‑up within 3–7 days</strong> (or as advised).</li>
+          <li>Bring your <strong>Antibiotic Card</strong> for review.</li>
+          <li>Report any side effects you experienced.</li>
+        </ul>
+        <p class="note">If your doctor gave different instructions, follow your doctor’s plan.</p>
+      </section>
+
+      <section id="faqs" class="grid two">
+        <div class="card">
+          <h2>💊 Can I stop when I feel better?</h2>
+          <p class="small">No—finish the course unless your clinician tells you to stop. Stopping early can allow bacteria to return and may increase resistance.</p>
+        </div>
+        <div class="card">
+          <h2>🍺 Can I drink alcohol?</h2>
+          <p class="small">Ask your clinician or pharmacist. Some antibiotics interact with alcohol and can make you very unwell.</p>
+        </div>
+        <div class="card">
+          <h2>📦 How should I store antibiotics?</h2>
+          <p class="small">Keep out of reach of children. Some liquid antibiotics need refrigeration—check your label or ask your pharmacist.</p>
+        </div>
+        <div class="card">
+          <h2>🔁 What if I miss a dose?</h2>
+          <p class="small">Take it when you remember unless it’s close to the next dose. Don’t double up without advice from your clinician or pharmacist.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>⚠️ Important</h2>
+        <p class="small">This page provides general information and does not replace professional medical advice. If you think you are having an emergency, go to the nearest ER or call your local emergency number.</p>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <p>© <span id="year"></span> Patient Education • Antibiotic Safety Guide</p>
+      <p><a class="toplink" href="#top" aria-label="Back to top">↑ Top</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Last updated + year
+    (function(){
+      const d = new Date();
+      document.getElementById('year').textContent = d.getFullYear();
+      const opts = {year:'numeric', month:'short', day:'numeric'};
+      document.getElementById('lastUpdated').textContent = 'Last updated: ' + d.toLocaleDateString(undefined, opts);
+    })();
+
+    // Share API fallback
+    function shareLink(){
+      const url = window.location.href;
+      if (navigator.share){
+        navigator.share({title: 'Antibiotic Safety Guide', text: 'Patient safety guidance for antibiotics', url})
+          .catch(()=>{});
+      } else {
+        navigator.clipboard.writeText(url).then(()=>{
+          alert('Link copied to clipboard.');
+        }).catch(()=>{
+          prompt('Copy this link:', url);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
